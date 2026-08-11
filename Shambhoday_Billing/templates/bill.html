@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill - Shambhoday</title>
+    <style>
+        body { font-family: 'Courier New'; background: #f4e4c1; padding: 10px; }
+       .bill { background: white; padding: 15px; max-width: 350px; margin: auto; border: 2px dashed #8B4513; }
+        h1,h2 { text-align:center; margin: 2px 0; color: #8B4513; }
+        p { margin: 3px 0; font-size: 12px; }
+        table { width: 100%; font-size: 12px; margin-top: 5px; }
+        th { border-bottom: 1px dashed #000; text-align: left; }
+        td,th { padding: 3px 0; }
+       .right { text-align: right; }
+       .center { text-align: center; }
+       .line { border-top: 1px dashed #000; margin: 5px 0; }
+       .grand { font-weight: bold; font-size: 16px; }
+       button { width:100%; padding:8px; margin-top:10px; background:#8B4513; color:white; border:none; cursor:pointer; }
+       button:hover { background: #5a2d0c; }
+    </style>
+</head>
+<body>
+    <div class="bill">
+        <!-- HOTEL HEADER -->
+        <h1>श्री शंभोदय हॉटेल</h1>
+        <h2>SHAMBHODAY HOTEL</h2>
+        <p class="center">शुद्ध शाकाहारी भोजन • मिसळ • नाश्ता</p>
+        <p class="center">सासवड – नारायणपूर रोड, पेट्रोल पंप शेजारी</p>
+        <p class="center">Contact: 9657120516 / 9922554825</p>
+        
+        <div class="line"></div>
+        
+        <!-- BILL INFO -->
+        <p><b>Table No:</b> {{ table_no }} | <b>Name:</b> {{ cust_name }}</p>
+        <p><b>Date:</b> {{ time }}</p>
+        
+        <div class="line"></div>
+        
+        <!-- ORDER TABLE -->
+        <table>
+            <tr><th>Item</th><th class="right">Qty</th><th class="right">Amt</th></tr>
+            {% for item, data in order.items() %}
+            <tr>
+                <td>{{ item }}</td>
+                <td class="right">{{ data.qty }}</td>
+                <td class="right">{{ data.amount }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+        <div class="line"></div>
+        
+        <!-- TOTAL CALCULATION -->
+        <p>Total Items: <span class="right" style="float:right;">{{ total_items }}</span></p>
+        <p>Total Qty: <span class="right" style="float:right;">{{ total_qty }}</span></p>
+        <p>Sub Total: <span class="right" style="float:right;">₹{{ total }}</span></p>
+        <p>GST @5%: <span class="right" style="float:right;">₹{{ "%.2f"|format(gst) }}</span></p>
+        
+        <div class="line"></div>
+        <p class="grand">Grand Total: <span class="right" style="float:right;">₹{{ "%.2f"|format(grand_total) }}</span></p>
+        <div class="line"></div>
+        
+        <!-- FOOTER -->
+        <p class="center"><b>अतिथी देवो भवः</b></p>
+        <p class="center">Thank You! Visit Again 🙏</p>
+        
+        <button onclick="window.print()">Print Bill</button>
+    </div>
+</body>
+</html>
